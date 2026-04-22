@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasra Pratt - Developer Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@17/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const NavBar = () => (
+      <nav className="fixed top-0 w-full bg-gray-800 text-white p-4 shadow-md">
+        <ul className="flex space-x-6 justify-center">
+          <li><a href="#home" className="hover:text-blue-400">Home</a></li>
+          <li><a href="#about" className="hover:text-blue-400">About</a></li>
+          <li><a href="#skills" className="hover:text-blue-400">Skills</a></li>
+          <li><a href="#projects" className="hover:text-blue-400">Projects</a></li>
+          <li><a href="#contact" className="hover:text-blue-400">Contact</a></li>
+        </ul>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section id="home" className="relative min-h-screen flex items-center justify-center">
+        <div id="particles-js" className="absolute inset-0 z-0 bg-black"></div>
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-5xl font-bold mb-4">Hi, I'm Kasra Pratt</h1>
+          <p className="text-xl mb-6">A Full-Stack Developer</p>
+          <a href="#projects" className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">View My Projects</a>
+        </div>
+      </section>
+    );
+
+    const About = () => (
+      <section id="about" className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">About Me</h2>
+          <p className="text-lg">
+            I'm a passionate developer with experience in building web applications. I love solving problems and learning new technologies. My journey in tech started at a young age in games, and since then, I've worked on various projects using modern tools and frameworks.
+          </p>
+        </div>
+      </section>
+    );
+
+    const Skills = () => (
+      <section id="skills" className="py-16 bg-gray-100">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">Skills</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {['Python', 'C++', 'JavaScript', 'Django', 'Git', 'React', 'Node.js', 'Tailwind CSS', 'MongoDB', 'Docker'].map(skill => (
+              <div key={skill} className="bg-white p-4 rounded shadow">{skill}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const Projects = () => (
+      <section id="projects" className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">Projects</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-gray-50 p-6 rounded shadow">
+              <h3 className="text-xl font-semibold">AI-Powered-Patient-Report-Generator</h3>
+              <p className="mt-2">A Python-based AI tool for generating patient reports.</p>
+              <p className="text-sm text-gray-600 mt-1">Technologies: Python</p>
+              <a href="https://github.com/nothingmakes-sense/AI-Powered-Patient-Report-Generator" target="_blank" className="text-blue-600 hover:underline">GitHub</a>
+            </div>
+            <div className="bg-gray-50 p-6 rounded shadow">
+              <h3 className="text-xl font-semibold">CornerGrocer</h3>
+              <p className="mt-2">A C++ application for managing grocery store operations.</p>
+              <p className="text-sm text-gray-600 mt-1">Technologies: C++</p>
+              <a href="https://github.com/nothingmakes-sense/CornerGrocer" target="_blank" className="text-blue-600 hover:underline">GitHub</a>
+            </div>
+            <div className="bg-gray-50 p-6 rounded shadow">
+              <h3 className="text-xl font-semibold">MazeGen-Solver</h3>
+              <p className="mt-2">A Python script for generating and solving mazes.</p>
+              <p className="text-sm text-gray-600 mt-1">Technologies: Python</p>
+              <a href="https://github.com/nothingmakes-sense/MazeGen-Solver" target="_blank" className="text-blue-600 hover:underline">GitHub</a>
+            </div>
+            <div className="bg-gray-50 p-6 rounded shadow">
+              <h3 className="text-xl font-semibold">report-gen-pydjango</h3>
+              <p className="mt-2">A Django-based web app for generating reports.</p>
+              <p className="text-sm text-gray-600 mt-1">Technologies: Python, Django, JavaScript</p>
+              <a href="https://github.com/nothingmakes-sense/report-gen-pydjango" target="_blank" className="text-blue-600 hover:underline">GitHub</a>
+            </div>
+            <div className="bg-gray-50 p-6 rounded shadow">
+              <h3 className="text-xl font-semibold">StaticSiteGen</h3>
+              <p className="mt-2">A Python tool for generating static websites.</p>
+              <p className="text-sm text-gray-600 mt-1">Technologies: Python</p>
+              <a href="https://github.com/nothingmakes-sense/StaticSiteGen" target="_blank" className="text-blue-600 hover:underline">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Contact = () => (
+      <section id="contact" className="py-16 bg-gray-100">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">Contact</h2>
+          <p className="text-lg mb-4">Reach me at: <a href="mailto:Kaserolepratt@gmail.com" className="text-blue-600 hover:underline">Kaserolepratt@gmail.com</a></p>
+          <div className="flex justify-center space-x-4">
+            <a href="https://github.com/nothingmakes-sense" target="_blank" className="text-gray-800 hover:text-blue-600">GitHub</a>
+            <a href="https://www.linkedin.com/in/kasra-pratt" target="_blank" className="text-gray-800 hover:text-blue-600">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    );
+
+    const App = () => (
+      <div>
+        <NavBar />
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </div>
+    );
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+
+    // Initialize particles.js
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {
+          "value": 80,
+          "density": {
+            "enable": true,
+            "value_area": 800
+          }
+        },
+        "color": {
+          "value": "#ffffff"
+        },
+        "shape": {
+          "type": "circle"
+        },
+        "opacity": {
+          "value": 0.5,
+          "random": true
+        },
+        "size": {
+          "value": 3,
+          "random": true
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#ffffff",
+          "opacity": 0.4,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 6,
+          "direction": "none",
+          "random": false,
+          "straight": false,
+          "out_mode": "out"
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "repulse"
+          },
+          "onclick": {
+            "enable": true,
+            "mode": "push"
+          },
+          "resize": true
+        },
+        "modes": {
+          "repulse": {
+            "distance": 200,
+            "duration": 0.4
+          },
+          "push": {
+            "particles_nb": 4
+          }
+        }
+      },
+      "retina_detect": true
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
